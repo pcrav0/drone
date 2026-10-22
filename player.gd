@@ -52,10 +52,11 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var velocidade_antiga := velocity
 
-	if position.y <= -10: # caiu mto, volta pro comeco
+	if position.y <= -10 || Input.is_action_pressed("reiniciar"): # caiu mto, volta pro comeco
 		position = Vector3.ZERO
 		position.y = 2
 		velocity = Vector3.ZERO
+		rotation = Vector3.ZERO
 
 	if is_on_floor() and not (Input.is_action_pressed("cima") || Input.is_action_pressed("baixo")):
 		velocity = Vector3.ZERO
