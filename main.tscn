@@ -3,21 +3,34 @@
 [ext_resource type="Script" uid="uid://bqmgsulmqb87f" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c3qrvdtrwck87" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://fbr72ojj5bhc" path="res://pausa.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" path="res://node_3d2.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://q8iepk76el1n" path="res://node_3d2.tscn" id="4_1bvp3"]
 
 [node name="Main" type="Node3D" unique_id=116515841]
 script = ExtResource("1_0xm2m")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1515699338]
 transform = Transform3D(1, 0, 0, 0, 0.9170601, -0.39874908, 0, 0.39874908, 0.9170601, 0, 2.155, 3)
+far = 3922.9
+
+[node name="Look" type="Node3D" parent="." unique_id=484848797]
+transform = Transform3D(1, 0, 0, 0, -0.06975654, -0.99756414, 0, 0.99756414, -0.06975654, 0, 1.1742988, -0.036999702)
 
 [node name="Player" parent="." unique_id=1917536553 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8000001, 1.1)
 
-[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Player" unique_id=992019959]
+[node name="LookRemote" type="RemoteTransform3D" parent="Player" unique_id=2031341443]
+transform = Transform3D(1, 0, 0, 0, -0.06975654, -0.99756414, 0, 0.99756414, -0.06975654, 0, 0.3742987, -1.1369997)
+visible = false
+remote_path = NodePath("../../Look")
+
+[node name="RemoteTransform3D_0" type="RemoteTransform3D" parent="Player" unique_id=992019959]
 transform = Transform3D(1, 0, 0, 0, 0.9170601, -0.39874908, 0, 0.39874908, 0.9170601, 0, 1.3549999, 1.9)
 visible = false
 remote_path = NodePath("../../Camera")
+
+[node name="RemoteTransform3D_1" type="RemoteTransform3D" parent="Player" unique_id=1027306572]
+transform = Transform3D(1, 0, 0, 0, 0.6819984, -0.73135376, 0, 0.73135376, 0.6819984, -0.04, 0.38999283, -0.40728098)
+visible = false
 
 [node name="Sol" type="DirectionalLight3D" parent="." unique_id=557939122]
 transform = Transform3D(0.77942276, 0, -0.5, 0.44999996, -4.3711385e-08, 0.8660254, -1.9670123e-08, -0.99999994, -3.7855173e-08, -5.4470854, 9.795555, 0)

@@ -60,11 +60,6 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not (Input.is_action_pressed("cima") || Input.is_action_pressed("baixo")):
 		velocity = Vector3.ZERO
 
-	#var input_dir := Input.get_vector("esquerda", "direita", "frente", "tras")
-	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-
-	#direction *= 0.75
-
 	var c := ROTACAO_SENSIBILIDADE * delta
 
 	if true: # controle PID

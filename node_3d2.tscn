@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://q8iepk76el1n"]
 
 [ext_resource type="Texture2D" uid="uid://cu8bb8gamntw" path="res://modelos/arvore_vermelha_MapleTree_Bark.png" id="1_piucw"]
 [ext_resource type="Texture2D" uid="uid://duwi3xn3iddrc" path="res://modelos/arvore_vermelha_MapleTree_Bark_Normal.png" id="2_jw26d"]
@@ -824,21 +824,21 @@ mesh = SubResource("ArrayMesh_fv6wg")
 [node name="predio colorido" parent="StaticBody3D" unique_id=1556854887 instance=ExtResource("5_srkjn")]
 transform = Transform3D(0.99909884, 0, 0.042443596, 0, 1, 0, -0.042443596, 0, 0.99909884, 7.947668, 0, 0.87823176)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/predio colorido/RootNode/building_F" parent_id_path=PackedInt32Array(1556854887, 1240616150) index="0" unique_id=755612571]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/predio colorido/RootNode/building_F" parent_id_path=PackedInt32Array(1556854887, 997495490) index="0" unique_id=755612571]
 visible = false
 mesh = SubResource("ArrayMesh_ndrxw")
 
 [node name="predio" parent="StaticBody3D" unique_id=935321821 instance=ExtResource("6_qfo1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.039439, 0, 1.116674)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/predio/large_buildingE" parent_id_path=PackedInt32Array(935321821, 2137873485) index="0" unique_id=1558749009]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/predio/large_buildingE" parent_id_path=PackedInt32Array(935321821, 62154148) index="0" unique_id=1558749009]
 visible = false
 mesh = SubResource("ArrayMesh_t8tes")
 
 [node name="semaforo" parent="StaticBody3D" unique_id=137620212 instance=ExtResource("7_eeipm")]
 transform = Transform3D(0.0035131522, 0, 0, 0, 0.001994882, 0, 0, 0, 0.0035131522, 0, 0, 0)
 
-[node name="Node" parent="StaticBody3D/semaforo" index="0" unique_id=1828644659]
+[node name="Node" parent="StaticBody3D/semaforo" index="0" unique_id=800038884]
 transform = Transform3D(0.023271205, 0, -0.9997292, 0, 1, 0, 0.9997292, 0, 0.023271205, 861.11365, 0, 564.04034)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/semaforo/Node" index="0" unique_id=1153429552]
