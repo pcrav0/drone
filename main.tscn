@@ -51,10 +51,10 @@ light_mask = 2
 visibility_layer = 2
 z_index = 1
 layout_mode = 0
-offset_left = 118.0
-offset_top = 181.0
-offset_right = 568.0
-offset_bottom = 386.0
+offset_left = 114.0
+offset_top = 169.0
+offset_right = 564.0
+offset_bottom = 400.0
 text = "start: pausa e te coloca nesse menu
 select: reinicia
 analogico direito: controla a rotacao do drone em X e Z
@@ -62,7 +62,8 @@ analogico esquerdo: controla a rotacao relativa da camera
 R1: acelera
 L1: desacelera
 R2: rotacao do drone para a direita
-L2: rotacao do drone para a esquerda"
+L2: rotacao do drone para a esquerda
+1: gravidade"
 
 [node name="Node3D" parent="." unique_id=761139989 instance=ExtResource("4_1bvp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2000003, 0.70000005, -2.3)

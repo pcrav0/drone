@@ -8,8 +8,7 @@ const MASSA = 0.1
 const JOYSTICK_CAMERA_SENSIBILIDADE = 0.05
 const ROTACAO_SENSIBILIDADE = 5
 
-#var camera_i := 0
-#@onready var camera_offets := [Vector3(0, 0.6, -0.3), $RemoteTransform3D.position]
+var gravidade := true
 
 var aceleracao_das_asas := 0.0
 const ACELERACAO_DAS_ASAS_BASE := 0.1
@@ -43,6 +42,9 @@ func _process(_delta: float) -> void:
 		rotate_y(rotacao_z * JOYSTICK_CAMERA_SENSIBILIDADE)
 		$Cabeca.rotate_x(rotacao_x * JOYSTICK_CAMERA_SENSIBILIDADE)
 		$Cabeca.rotation.x = clamp($Cabeca.rotation.x, -PI / 2, PI / 2)
+
+	if Input.is_action_just_pressed("gravidade"):
+		gravidade = not gravidade
 
 	#if Input.is_action_just_pressed("camera"):
 		#$Cabeca/Camera3D.position = camera_offets[camera_i]
@@ -100,8 +102,9 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_pressed("baixo"):
 		vel.y -= VELOCIDADE_VOO * delta
 
-	vel.y += get_gravity().y * delta
-	vel.y = clamp(vel.y, -VELOCIDADE_VOO_MAX, VELOCIDADE_VOO_MAX)
+	if gravidade:
+		vel.y += get_gravity().y * delta
+		vel.y = clamp(vel.y, -VELOCIDADE_VOO_MAX, VELOCIDADE_VOO_MAX)
 
 	velocity += vel * vel_basis
 
