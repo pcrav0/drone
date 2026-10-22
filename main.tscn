@@ -40,18 +40,29 @@ layer = -1
 
 [node name="Pausa" type="ColorRect" parent="CanvasLayer" unique_id=1606571794]
 process_mode = 3
+light_mask = 2
 offset_right = 640.0
 offset_bottom = 480.0
-color = Color(0, 0, 0, 0.21176471)
+color = Color(0.38, 0.2907, 0.0228, 0.654902)
 script = ExtResource("3_h2yge")
 
 [node name="Label" type="Label" parent="CanvasLayer/Pausa" unique_id=1903392102]
+light_mask = 2
+visibility_layer = 2
+z_index = 1
 layout_mode = 0
-offset_left = 307.0
-offset_top = 214.0
-offset_right = 327.0
-offset_bottom = 237.0
-text = ":)"
+offset_left = 118.0
+offset_top = 181.0
+offset_right = 568.0
+offset_bottom = 386.0
+text = "start: pausa e te coloca nesse menu
+select: reinicia
+analogico direito: controla a rotacao do drone em X e Z
+analogico esquerdo: controla a rotacao relativa da camera
+R1: acelera
+L1: desacelera
+R2: rotacao do drone para a direita
+L2: rotacao do drone para a esquerda"
 
 [node name="Node3D" parent="." unique_id=761139989 instance=ExtResource("4_1bvp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2000003, 0.70000005, -2.3)
