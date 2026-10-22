@@ -17,8 +17,14 @@ func _ready() -> void:
 		}
 	)
 
-func _process(_delta: float):
+var input := Vector2.ZERO
+
+func _process(delta: float):
+	input += Input.get_vector("esquerda", "direita", "frente", "tras")
+
 	$Camera.look_at($Player.position)
+	$Camera.rotation.x += -input.y * delta
+	$Camera.rotation.y += -input.x * delta
 
 func _notification(evento):
 	if evento == NOTIFICATION_WM_CLOSE_REQUEST:
