@@ -63,7 +63,8 @@ R1: acelera
 L1: desacelera
 R2: rotacao do drone para a direita
 L2: rotacao do drone para a esquerda
-1: gravidade"
+1: gravidade
+3: planar"
 
 [node name="Node3D" parent="." unique_id=761139989 instance=ExtResource("4_1bvp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2000003, 0.70000005, -2.3)

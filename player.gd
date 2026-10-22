@@ -9,6 +9,7 @@ const JOYSTICK_CAMERA_SENSIBILIDADE = 0.05
 const ROTACAO_SENSIBILIDADE = 5
 
 var gravidade := true
+var planar := false
 
 var aceleracao_das_asas := 0.0
 const ACELERACAO_DAS_ASAS_BASE := 0.1
@@ -46,10 +47,9 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("gravidade"):
 		gravidade = not gravidade
 
-	#if Input.is_action_just_pressed("camera"):
-		#$Cabeca/Camera3D.position = camera_offets[camera_i]
-		#camera_i += 1
-		#camera_i %= camera_offets.size()
+	if Input.is_action_just_pressed("planar"):
+		planar = not planar
+
 
 func _physics_process(delta: float) -> void:
 	var velocidade_antiga := velocity
@@ -65,7 +65,7 @@ func _physics_process(delta: float) -> void:
 
 	var c := ROTACAO_SENSIBILIDADE * delta
 
-	if true: # controle PID
+	if not planar: # controle PID
 		# rotacao em z e x
 		if abs(rotacao_z) > 0.1 or abs(rotacao_x) > 0.1:
 			quaternion *= Quaternion(Vector3(1, 0, 0), -1 * rotacao_x * c/2)
@@ -79,6 +79,7 @@ func _physics_process(delta: float) -> void:
 		elif abs(rotacao_z) < 0.01:
 			rotation.z = 0
 
+	if true:
 		# rocatcao em y
 		var y := 0
 		if Input.is_action_pressed("rotacao_y_esquerda"):
@@ -95,7 +96,7 @@ func _physics_process(delta: float) -> void:
 	var vel = Vector3.ZERO
 	vel += Vector3(-rotacao_z, 0, -rotacao_x) * c
 
-	var vel_basis = Basis.from_euler(rotation).inverse()
+	var rot_basis = Basis.from_euler(rotation).inverse()
 
 	if Input.is_action_pressed("cima"):
 		vel.y += VELOCIDADE_VOO * delta
@@ -106,7 +107,23 @@ func _physics_process(delta: float) -> void:
 		vel.y += get_gravity().y * delta
 		vel.y = clamp(vel.y, -VELOCIDADE_VOO_MAX, VELOCIDADE_VOO_MAX)
 
-	velocity += vel * vel_basis
+	velocity += vel * rot_basis
+
+	if planar:
+		# TODO: lerp
+		velocity = Vector3.ZERO
+		rotation.x = 0
+		rotation.z = 0
+		
+		var planar_y := 0.3 * delta
+		var planar_xy := 3 * delta
+		
+		if Input.is_action_pressed("cima"):
+			position.y += planar_y * VELOCIDADE_VOO
+		if Input.is_action_pressed("baixo"):
+			position.y -= planar_y * VELOCIDADE_VOO
+		
+		position += Vector3(-rotacao_z, 0, -rotacao_x) * planar_xy * rot_basis
 
 	# rotatcao das asas
 	for i in range($Asa.get_children().size()):
