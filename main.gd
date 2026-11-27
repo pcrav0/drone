@@ -25,7 +25,7 @@ func _process(delta: float):
 
 	$Camera.look_at($Look.position)
 	$Camera.rotation.x += -input.y * delta
-	$Camera.rotation.y += -input.x * delta
+	$Camera.rotation.y += input.x * delta
 
 	if Input.is_action_just_pressed("camera"):
 		var a := camera_pos[camera_pos_i]

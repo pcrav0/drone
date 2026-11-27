@@ -30,9 +30,9 @@ func _ready():
 func _input(event: InputEvent):
 	if event is InputEventJoypadMotion:
 		match event.axis: # BUG: se isso nao for colocado em uma fila pode se perder valores
-			2:
+			0:
 				rotacao_z = -event.axis_value
-			3:
+			1:
 				rotacao_x = -event.axis_value
 
 	if event is InputEventMouseMotion:
@@ -49,7 +49,6 @@ func _process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("planar"):
 		planar = not planar
-
 
 func _physics_process(delta: float) -> void:
 	var velocidade_antiga := velocity
